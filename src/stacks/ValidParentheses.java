@@ -61,6 +61,7 @@ public class ValidParentheses {
 		 ValidParentheses stack = new ValidParentheses(s.length());
 		 
 		 for (char c : s.toCharArray()) {
+			 //if character is an opening bracket, push to stack
 			 if (c == '(' || c == '{' || c == '[') {
 				 stack.push(c);
 				 
@@ -71,19 +72,21 @@ public class ValidParentheses {
 				 } else {
 					 char top = stack.peek();
 					 
+					 //check if current closing bracket matches top opening bracket
 					 if ((c == ')' && top == '(') || (c == '}' && top == '{') || (c == ']' && top == '[')) {
-						 stack.pop();
+						 stack.pop();  //valid pair found
 						 
 					 } else {
-						 return false;
+						 return false;  //mismatched bracket type
 					 }
 				 }
 			 }
 		 }
-		 return stack.isEmpty();
+		 return stack.isEmpty();  //all open brackets were matched and popped
 	 }
 	 
 	 public static void main(String[] args) {
+		 
 		 String test1 = "{()}";
 		 String test2 = "{]}";
 		 String test3 = "{()";
