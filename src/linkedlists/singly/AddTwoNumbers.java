@@ -1,4 +1,4 @@
-package linkedlist.singly;
+package linkedlists.singly;
 
 public class AddTwoNumbers {
 	private ListNode head;

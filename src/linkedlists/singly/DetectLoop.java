@@ -1,4 +1,4 @@
-package linkedlist.singly;
+package linkedlists.singly;
 
 public class DetectLoop {
 	private ListNode head;

@@ -1,9 +1,9 @@
-package linkedlist.singly;
+package linkedlists.singly;
 
-public class DeleteNode {
+public class InsertNodeSortedSLL {
 	private ListNode head;
 	
-	private class ListNode {
+	private static class ListNode {
 		private int data;
 		private ListNode next;
 		
@@ -37,41 +37,41 @@ public class DeleteNode {
 		while (current.next != null) {
 			current = current.next;
 		}
-		current.next = newNode;
+		current.next = newNode; 
 	}
 	
-	//deleteNode method (key)
-	public void deleteNode(int key) {
+	//insertInSortedList method
+	public ListNode insertInSortedList(int value) {
+		ListNode newNode = new ListNode(value);
+		
+		if (head == null) {
+			head = newNode;
+			return head;
+		}
 		ListNode current = head;
 		ListNode temp = null;
 		
-		if (current != null && current.data == key) {
-			head = current.next;
-			return;
-		}
-		while (current != null && current.data != key) {
-			temp = current;
+		while (current != null && current.data < newNode.data) {
+			temp = current;  //keep a reference to the current node
 			current = current.next;
 		}
-		if (current == null) {
-			return;  //nothing to delete
-		}
-		//unlink the node from the linked list
-		temp.next = current.next;
+		newNode.next = current;
+		temp.next = newNode;
+		return head;
 	}
 	
 	public static void main(String[] args) {
-		DeleteNode sll = new DeleteNode();
+		InsertNodeSortedSLL sll = new InsertNodeSortedSLL();
 		
 		sll.insertLast(1);
 		sll.insertLast(8);
 		sll.insertLast(10);
-		sll.insertLast(11);
 		sll.insertLast(16);
 		
 		sll.display();
 		
-		sll.deleteNode(11);
+		sll.insertInSortedList(14);
+		sll.insertInSortedList(11);
 		
 		sll.display();
 	}

@@ -1,4 +1,4 @@
-package linkedlist.singly.circular;
+package linkedlists.singly.circular;
 
 import java.util.NoSuchElementException;
 

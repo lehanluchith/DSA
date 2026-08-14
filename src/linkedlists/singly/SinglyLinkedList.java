@@ -1,4 +1,4 @@
-package linkedlist.singly;
+package linkedlists.singly;
 
 //manages entire chain of nodes
 public class SinglyLinkedList {
