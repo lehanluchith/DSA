@@ -1,5 +1,7 @@
 package trees.binarytrees;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -58,30 +60,94 @@ public class BinaryTree {
 	}
 	
 	//pre-order traversal: root -> left -> right
-	public void preOrder(TreeNode localRoot) {
+	//recursive pre-order
+	public void recPreOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
 		System.out.print(localRoot.data + " ");
-		preOrder(localRoot.left);
-		preOrder(localRoot.right);
+		recPreOrder(localRoot.left);
+		recPreOrder(localRoot.right);
 	}
+	
+	//iterative pre-order
+	public void iterPreOrder(TreeNode localRoot) {
+		if (localRoot == null) return;
+		
+		Deque<TreeNode> stack = new ArrayDeque<>();
+		stack.push(localRoot);
+		
+		while (!stack.isEmpty()) {
+			TreeNode current = stack.pop();
+			System.out.print(current.data + " ");
+			
+			//push right first so left pops first
+			if (current.right != null) stack.push(current.right);
+			if (current.left != null) stack.push(current.left);
+		}
+	}
+	
 	
 	//in-order traversal: left -> root -> right
-	public void inOrder(TreeNode localRoot) {
+	//recursive in-order
+	public void recInOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
-		inOrder(localRoot.left);
+		recInOrder(localRoot.left);
 		System.out.print(localRoot.data + " ");
-		inOrder(localRoot.right);
+		recInOrder(localRoot.right);
 	}
 	
+	//iterative in-order
+	public void iterInOrder(TreeNode localRoot) {
+		Deque<TreeNode> stack = new ArrayDeque<>();
+		TreeNode current = localRoot;
+		
+		while (current != null || !stack.isEmpty()) {
+			//push left subtree path
+			while (current != null) {
+				stack.push(current);
+				current = current.left;
+			}
+			
+			//process node and shift right
+			current = stack.pop();
+			System.out.print(current.data + " ");
+			current = current.right;
+		}
+	}
+	
+	
 	//post-order traversal: left -> right -> root
-	public void postOrder(TreeNode localRoot) {
+	//recursive post-order
+	public void recPostOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
-		postOrder(localRoot.left);
-		postOrder(localRoot.right);
+		recPostOrder(localRoot.left);
+		recPostOrder(localRoot.right);
 		System.out.print(localRoot.data + " ");
+	}
+	
+	//iterative post-order
+	public void iterPostOrder(TreeNode localRoot) {
+		if (localRoot == null) return;
+		
+		Deque<TreeNode> stack = new ArrayDeque<>();
+		Deque<TreeNode> output = new ArrayDeque<>();
+		
+		stack.push(localRoot);
+		
+		//reverse pre-order pattern
+		while (!stack.isEmpty()) {
+			TreeNode current = stack.pop();
+			output.push(current);
+			
+			if (current.left != null) stack.push(current.left);
+			if (current.right != null) stack.push(current.right);
+		}
+		//print reversed order
+		while (!output.isEmpty()) {
+			System.out.print(output.pop().data + " ");
+		}
 	}
 	
 	//level-order traversal (BFS)
@@ -119,21 +185,36 @@ public class BinaryTree {
 			tree.insert(data);
 		}
 		
-		System.out.print("Pre-order: ");
-		tree.preOrder(tree.getRoot());
+		System.out.print("Recursive Pre-order: ");
+		tree.recPreOrder(tree.getRoot());
 		System.out.println();
 		
-		System.out.print("In-order: ");
-		tree.inOrder(tree.getRoot());
+		System.out.print("Iterative Pre-order: ");
+		tree.iterPreOrder(tree.getRoot());
+		System.out.println("\n");
+		
+		
+		System.out.print("Recursive In-order: ");
+		tree.recInOrder(tree.getRoot());
 		System.out.println();
 		
-		System.out.print("Post-order: ");
-		tree.postOrder(tree.getRoot());
+		System.out.print("Iterative In-order: ");
+		tree.iterInOrder(tree.getRoot());
+		System.out.println("\n");
+		
+		
+		System.out.print("Recursive Post-order: ");
+		tree.recPostOrder(tree.getRoot());
 		System.out.println();
 		
-		System.out.print("Level-order: ");
+		System.out.print("Iterative Post-order: ");
+		tree.iterPostOrder(tree.getRoot());
+		System.out.println("\n");
+		
+		
+		System.out.print("Level-order (BFS): ");
 		tree.levelOrder();
-		System.out.println();
+		System.out.println("\n");
 		
 		System.out.println("Tree height: " + tree.height(tree.getRoot()));
 	}
