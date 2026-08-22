@@ -61,16 +61,16 @@ public class BinaryTree {
 	
 	//pre-order traversal: root -> left -> right
 	//recursive pre-order
-	public void recPreOrder(TreeNode localRoot) {
+	public void recursivePreOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
 		System.out.print(localRoot.data + " ");
-		recPreOrder(localRoot.left);
-		recPreOrder(localRoot.right);
+		recursivePreOrder(localRoot.left);
+		recursivePreOrder(localRoot.right);
 	}
 	
 	//iterative pre-order
-	public void iterPreOrder(TreeNode localRoot) {
+	public void iterativePreOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
 		Deque<TreeNode> stack = new ArrayDeque<>();
@@ -89,16 +89,16 @@ public class BinaryTree {
 	
 	//in-order traversal: left -> root -> right
 	//recursive in-order
-	public void recInOrder(TreeNode localRoot) {
+	public void recursiveInOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
-		recInOrder(localRoot.left);
+		recursiveInOrder(localRoot.left);
 		System.out.print(localRoot.data + " ");
-		recInOrder(localRoot.right);
+		recursiveInOrder(localRoot.right);
 	}
 	
 	//iterative in-order
-	public void iterInOrder(TreeNode localRoot) {
+	public void iterativeInOrder(TreeNode localRoot) {
 		Deque<TreeNode> stack = new ArrayDeque<>();
 		TreeNode current = localRoot;
 		
@@ -119,16 +119,16 @@ public class BinaryTree {
 	
 	//post-order traversal: left -> right -> root
 	//recursive post-order
-	public void recPostOrder(TreeNode localRoot) {
+	public void recursivePostOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
-		recPostOrder(localRoot.left);
-		recPostOrder(localRoot.right);
+		recursivePostOrder(localRoot.left);
+		recursivePostOrder(localRoot.right);
 		System.out.print(localRoot.data + " ");
 	}
 	
 	//iterative post-order
-	public void iterPostOrder(TreeNode localRoot) {
+	public void iterativePostOrder(TreeNode localRoot) {
 		if (localRoot == null) return;
 		
 		Deque<TreeNode> stack = new ArrayDeque<>();
@@ -186,29 +186,29 @@ public class BinaryTree {
 		}
 		
 		System.out.print("Recursive Pre-order: ");
-		tree.recPreOrder(tree.getRoot());
+		tree.recursivePreOrder(tree.getRoot());
 		System.out.println();
 		
 		System.out.print("Iterative Pre-order: ");
-		tree.iterPreOrder(tree.getRoot());
+		tree.iterativePreOrder(tree.getRoot());
 		System.out.println("\n");
 		
 		
 		System.out.print("Recursive In-order: ");
-		tree.recInOrder(tree.getRoot());
+		tree.recursiveInOrder(tree.getRoot());
 		System.out.println();
 		
 		System.out.print("Iterative In-order: ");
-		tree.iterInOrder(tree.getRoot());
+		tree.iterativeInOrder(tree.getRoot());
 		System.out.println("\n");
 		
 		
 		System.out.print("Recursive Post-order: ");
-		tree.recPostOrder(tree.getRoot());
+		tree.recursivePostOrder(tree.getRoot());
 		System.out.println();
 		
 		System.out.print("Iterative Post-order: ");
-		tree.iterPostOrder(tree.getRoot());
+		tree.iterativePostOrder(tree.getRoot());
 		System.out.println("\n");
 		
 		
