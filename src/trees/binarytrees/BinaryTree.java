@@ -129,24 +129,28 @@ public class BinaryTree {
 	
 	//iterative post-order
 	public void iterativePostOrder(TreeNode localRoot) {
-		if (localRoot == null) return;
-		
+		TreeNode current = localRoot;
+		TreeNode lastVisit = null;
 		Deque<TreeNode> stack = new ArrayDeque<>();
-		Deque<TreeNode> output = new ArrayDeque<>();
 		
-		stack.push(localRoot);
-		
-		//reverse pre-order pattern
-		while (!stack.isEmpty()) {
-			TreeNode current = stack.pop();
-			output.push(current);
-			
-			if (current.left != null) stack.push(current.left);
-			if (current.right != null) stack.push(current.right);
-		}
-		//print reversed order
-		while (!output.isEmpty()) {
-			System.out.print(output.pop().data + " ");
+		while (current != null || !stack.isEmpty()) {
+			//traverse to the leftmost node
+			if (current != null) {
+				stack.push(current);
+				current = current.left;
+				
+			} else {
+				TreeNode peekNode = stack.peek();
+				
+				//process right child if it exists and has not been visited yet
+				if (peekNode.right != null && lastVisit != peekNode.right) {
+					current = peekNode.right;
+					
+				} else {
+					System.out.print(peekNode.data + " ");
+					lastVisit = stack.pop();
+				}
+			}
 		}
 	}
 	
