@@ -76,6 +76,7 @@ public class BTMaxNode {
 		return Math.max(node.data, Math.max(leftMax, rightMax));
 	}
 	
+	
 	public static void main(String[] args) {
 		BTMaxNode tree = new BTMaxNode();
 		
