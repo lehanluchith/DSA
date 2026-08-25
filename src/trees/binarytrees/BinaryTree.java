@@ -183,11 +183,12 @@ public class BinaryTree {
 	public static void main(String[] args) {
 		BinaryTree tree = new BinaryTree();
 		
-		int[] nodes = {1, 2, 3, 4, 5, 6, 7};
-		
-		for (int data : nodes) {
-			tree.insert(data);
-		}
+		tree.insert(1);
+		tree.insert(2);
+		tree.insert(3);
+		tree.insert(4);
+		tree.insert(5);
+		tree.insert(7);
 		
 		System.out.print("Recursive Pre-order: ");
 		tree.recursivePreOrder(tree.getRoot());

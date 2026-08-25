@@ -60,17 +60,17 @@ public class BTMaxNode {
 	
 	//public helper method
 	public int findMaxNode() {
-		return findMaxNodeRecursive(this.root);
+		return recursiveFindMaxNode(this.root);
 	}
 	
 	//recursive method to find the maximum value
-	private int findMaxNodeRecursive(TreeNode node) {
+	private int recursiveFindMaxNode(TreeNode node) {
 		//empty node returns the lowest possible integer value
 		if (node == null) return Integer.MIN_VALUE;
 		
 		//recursively find max in left and right subtrees
-		int leftMax = findMaxNodeRecursive(node.left);
-		int rightMax = findMaxNodeRecursive(node.right);
+		int leftMax = recursiveFindMaxNode(node.left);
+		int rightMax = recursiveFindMaxNode(node.right);
 		
 		//return the maximum among current node, left max, and right max
 		return Math.max(node.data, Math.max(leftMax, rightMax));
@@ -80,11 +80,13 @@ public class BTMaxNode {
 	public static void main(String[] args) {
 		BTMaxNode tree = new BTMaxNode();
 		
-		int[] nodes = {1, 2, 3, 8, 5, 6, 10};
-		
-		for (int data : nodes) {
-			tree.insert(data);
-		}
+		tree.insert(1);
+		tree.insert(2);
+		tree.insert(3);
+		tree.insert(8);
+		tree.insert(5);
+		tree.insert(6);
+		tree.insert(10);
 		
 		System.out.println("Maximum value in binary tree: " + tree.findMaxNode());
 	}
