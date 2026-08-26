@@ -80,10 +80,16 @@ public class BinarySearchTree {
 	}
 	
 	private boolean recursiveSearch(TreeNode current, int data) {
-		if (current == null) return false;
-		if (current.data == data) return true;
+		if (current == null) return false;  //root not found
+		if (current.data == data) return true;  //root found
 		
-		return data < current.data ? recursiveSearch(current.left, data) : recursiveSearch(current.right, data);
+		//search left or right subtree based on key comparison
+		if (data < current.data) {
+			return recursiveSearch(current.left, data);
+			
+		} else {
+			return recursiveSearch(current.right, data);
+		}
 	}
 	
 	//in-order traversal (prints sorted values)
@@ -114,7 +120,7 @@ public class BinarySearchTree {
 		System.out.println();
 		
 		System.out.println("Search 1: " + bst.search(1));
-		System.out.println("Search 8: " + bst.search(8));
+		System.out.println("Search 10: " + bst.search(10));
 		
 		bst.delete(5);
 		bst.delete(11);

@@ -13,20 +13,29 @@ public class DetectLoop {
 		}
 	}
 	
-	//findLoop method
-	public boolean findLoop() {
-		ListNode fast  = head;
+	public ListNode getStartingNodeOfLoop() {
+		ListNode fast = head;
 		ListNode slow = head;
 		
+		//detect if a loop exists
 		while (fast != null && fast.next != null) {
 			fast = fast.next.next;
 			slow = slow.next;
 			
 			if (slow == fast) {
-				return true;
+				return getFirstNode(slow);  //find the entry node of the loop
 			}
 		}
-		return false;
+		return null;  //no loop found
+	}
+	
+	private ListNode getFirstNode(ListNode slow) {
+		ListNode temp = head;
+		while (temp != slow) {
+			temp = temp.next;
+			slow = slow.next;
+		}
+		return temp;  //starting node of the loop
 	}
 	
 	//createLoopLinkedList method
@@ -52,6 +61,12 @@ public class DetectLoop {
 		
 		sll.createLoopLinkedList();
 		
-		System.out.println(sll.findLoop());
+		ListNode startNode = sll.getStartingNodeOfLoop();
+		if (startNode != null) {
+			System.out.println("Loop starts at node with data: " + startNode.data);
+			
+		} else {
+			System.out.println("No loop detected.");
+		}
 	}
 }
