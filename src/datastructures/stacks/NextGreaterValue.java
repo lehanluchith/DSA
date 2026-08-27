@@ -1,4 +1,4 @@
-package stacks;
+package datastructures.stacks;
 
 public class NextGreaterValue {
 	private int[] stackArr;

@@ -1,4 +1,4 @@
-package linkedlists.doubly;
+package datastructures.linkedlists.doubly;
 
 import java.util.NoSuchElementException;
 

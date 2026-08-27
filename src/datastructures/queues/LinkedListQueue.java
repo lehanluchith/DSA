@@ -1,4 +1,4 @@
-package queues;
+package datastructures.queues;
 
 import java.util.NoSuchElementException;
 

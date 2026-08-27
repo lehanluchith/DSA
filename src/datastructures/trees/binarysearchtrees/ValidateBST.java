@@ -1,4 +1,4 @@
-package trees.binarysearchtrees;
+package datastructures.trees.binarysearchtrees;
 
 public class ValidateBST {
 	

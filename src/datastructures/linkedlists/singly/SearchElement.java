@@ -1,4 +1,4 @@
-package linkedlists.singly;
+package datastructures.linkedlists.singly;
 
 public class SearchElement {
 	private ListNode head;

@@ -1,4 +1,4 @@
-package trees.binarytrees;
+package datastructures.trees.binarytrees;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

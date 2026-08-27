@@ -1,4 +1,4 @@
-package stacks;
+package datastructures.stacks;
 
 import java.util.EmptyStackException;
 

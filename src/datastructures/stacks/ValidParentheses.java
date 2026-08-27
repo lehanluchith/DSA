@@ -1,4 +1,4 @@
-package stacks;
+package datastructures.stacks;
 
 public class ValidParentheses {
 	 private char[] stackArr;

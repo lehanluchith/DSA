@@ -1,4 +1,4 @@
-package linkedlists.singly;
+package datastructures.linkedlists.singly;
 
 //manages entire chain of nodes
 public class SinglyLinkedList {
