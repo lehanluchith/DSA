@@ -44,7 +44,7 @@ public class ValidateBST {
 		root1.right.left = new TreeNode(7);
 		root1.right.right = new TreeNode(9);
 		
-		System.out.println("Is root1 valid BST: " + validator.isValidBST(root1));
+		System.out.println("Is root1 a valid BST: " + validator.isValidBST(root1));
 		
 		TreeNode root2 = new TreeNode(5);
 		root2.left = new TreeNode(1);
@@ -53,6 +53,6 @@ public class ValidateBST {
 		root2.right.left = new TreeNode(3);
 		root2.right.right = new TreeNode(6);
 		
-		System.out.println("Is root2 valid BST: " + validator.isValidBST(root2));
+		System.out.println("Is root2 a valid BST: " + validator.isValidBST(root2));
 	}
 }
