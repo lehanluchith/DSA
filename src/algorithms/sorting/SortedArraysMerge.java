@@ -20,12 +20,14 @@ public class SortedArraysMerge {
 			}
 			k++;
 		}
+		
 		//add remaining values of arr1, if any
 		while (i < arr1.length) {
 			result[k] = arr1[i];
 			i++;
 			k++;
 		}
+		
 		//add remaining values of arr2, if any
 		while (j < arr2.length) {
 			result[k] = arr2[j];
