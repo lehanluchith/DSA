@@ -48,6 +48,11 @@ public class ContainsDuplicate {
 		return true;  //added successfully
 	}
 	
+	//return total values stored
+	public int size() {
+		return size;
+	}
+	
 	//containsDuplicate method
 	public static boolean containsDuplicate(int[] numbers) {
 		ContainsDuplicate set = new ContainsDuplicate(numbers.length);
