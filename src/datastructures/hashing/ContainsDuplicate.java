@@ -48,15 +48,12 @@ public class ContainsDuplicate {
 		return true;  //added successfully
 	}
 	
-	//return total elements stored
-	public int size() {
-		return size;
-	}
-	
-	public static boolean containsDuplicate(int[] nums) {
-		ContainsDuplicate set = new ContainsDuplicate(nums.length);
+	//containsDuplicate method
+	public static boolean containsDuplicate(int[] numbers) {
+		ContainsDuplicate set = new ContainsDuplicate(numbers.length);
 		
-		for (int num : nums) {
+		for (int num : numbers) {
+			
 			//set.add() returns false if the element was already added
 			if (!set.add(num)) {
 				return true;  //duplicate found
@@ -65,12 +62,13 @@ public class ContainsDuplicate {
 		return false;  //all values are unique
 	}
 	
+	
 	public static void main(String[] args) {
 		
 		int[] numbers1 = {1, 2, 3, 1};
 		int[] numbers2 = {1, 2, 3, 4};
 		
-		System.out.println("Contains duplicate in Array numbers1: " + containsDuplicate(numbers1));
-		System.out.println("Contains duplicate in Array numbers2: " + containsDuplicate(numbers2));
+		System.out.println("Contains duplicate in Array 1: " + containsDuplicate(numbers1));
+		System.out.println("Contains duplicate in Array 2: " + containsDuplicate(numbers2));
 	}
 }
